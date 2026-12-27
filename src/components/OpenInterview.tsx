@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { publicProof } from "@/content/proof";
 import { FlowDiagram } from "./FlowDiagram";
 import { interviewSectionId } from "./ids";
+import { hashFor } from "./interview-store";
 import { useInterviewState, useInterviewStore } from "./InterviewScope";
 import { ProjectInterview } from "./ProjectInterview";
 import { MaskHeading } from "./motion/MaskHeading";
@@ -110,10 +111,16 @@ export function OpenInterview({ sectionClassName, headingClassName }: Props) {
           lines={["The Open", "Interview."]}
           start={1}
         />
-        <p className={styles.headIntro} data-reveal style={{ "--i": 3 } as React.CSSProperties}>
-          Pick a project and ask it questions. Every answer is prewritten from the project’s own
-          evidence, and each one has a link you can share.
-        </p>
+        <div className={styles.headIntro} data-reveal style={{ "--i": 3 } as React.CSSProperties}>
+          <p>
+            Pick a project and ask it questions. Every answer is prewritten from the project’s own
+            evidence, and each one has a link you can share.
+          </p>
+          <Link className={styles.fullLink} href={`/interview${hashFor(state.selection)}`}>
+            Open full interview <span className="arrow arrow-out" aria-hidden="true">↗</span>
+            <span className="visually-hidden">: type your own questions</span>
+          </Link>
+        </div>
       </div>
 
       <div className={styles.selector}>

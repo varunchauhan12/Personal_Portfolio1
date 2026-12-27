@@ -20,7 +20,49 @@ export type InterviewQuestion = {
   evidence?: EvidenceLink;
   /** Related questions offered as "Ask next" after this answer. */
   followUps?: string[];
+  /**
+   * Other ways visitors phrase this question, used by the full interview's
+   * local matcher. Plain lowercase phrases; whole words are matched.
+   */
+  aliases?: string[];
+  /** The artifact shown beside this answer in the full interview. */
+  artifact?: EvidenceArtifact;
 };
+
+/**
+ * Evidence shown next to an answer. Every kind is built from facts already
+ * on the site; "screenshot", "video" and "contribution" read the project's
+ * own fields, so there is one source for each fact.
+ */
+export type EvidenceArtifact =
+  | {
+      kind: "test-result";
+      title: string;
+      rows: { label: string; before: string; after: string }[];
+      note?: string;
+      link?: EvidenceLink;
+    }
+  | {
+      kind: "figures";
+      title: string;
+      figures: { value: string; label: string }[];
+      note?: string;
+      link?: EvidenceLink;
+    }
+  | {
+      kind: "steps";
+      title: string;
+      /** e.g. "Separate recovery test" or "Proposed design". */
+      badge?: string;
+      steps: { title: string; detail?: string }[];
+      note?: string;
+      link?: EvidenceLink;
+    }
+  | { kind: "screenshot"; title: string; note?: string }
+  | { kind: "video"; title: string; note?: string }
+  | { kind: "contribution"; title: string; note?: string }
+  | { kind: "facts"; title: string; facts: { label: string; value: string }[]; note?: string; link?: EvidenceLink }
+  | { kind: "link"; title: string; body: string; link: EvidenceLink };
 
 export type ProjectInterview = {
   /** Two to four question ids shown first. The first opens by default. */
@@ -128,6 +170,8 @@ export type Project = {
   decision?: { kind: "decision" | "limitation"; text: string; evidence?: EvidenceLink };
   /** Only technologies backed by the source material. */
   technologies: string[];
+  /** Words visitors use for this project, e.g. "sih" for Sentinel Forecast. */
+  aliases?: string[];
   interview: ProjectInterview;
   diagram?: Diagram;
 };

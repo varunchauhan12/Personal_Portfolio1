@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
+import { hashFor } from "./interview-store";
 import { interviewSectionId } from "./ids";
 import { useHistoryRestore } from "./OpenInterview";
 import { ProjectInterview } from "./ProjectInterview";
@@ -21,9 +23,15 @@ export function CaseInterview({ className, headingClassName }: Props) {
       aria-labelledby="case-interview-title"
       {...trackFocus}
     >
-      <h2 id="case-interview-title" className={headingClassName}>
-        Ask about {project.name}
-      </h2>
+      <div className={styles.head}>
+        <h2 id="case-interview-title" className={headingClassName}>
+          Ask about {project.name}
+        </h2>
+        <Link className={styles.fullLink} href={`/interview?project=${project.slug}${hashFor(state.selection)}`}>
+          Open full interview <span className="arrow arrow-out" aria-hidden="true">↗</span>
+          <span className="visually-hidden">: ask your own questions about {project.name}</span>
+        </Link>
+      </div>
       <div className={styles.frame}>
         <ProjectInterview
           project={project}

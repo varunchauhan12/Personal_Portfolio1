@@ -1,4 +1,4 @@
-import { projects } from "@/content/projects";
+import { interviewSubjects } from "@/content/portfolio-subject";
 import type { Project } from "@/content/types";
 
 /**
@@ -36,6 +36,8 @@ export type InterviewStore = {
   firstSelection: (slug: string) => Selection | null;
   /** True once if the page was opened from an interview link, so it scrolls there. */
   consumeInitialHash: () => boolean;
+  /** Drop the answer from the address bar ("Start over"), without a history entry. */
+  clear: () => void;
 };
 
 const HASH_PREFIX = "#interview/";
@@ -210,6 +212,11 @@ function createInterviewStore(scope: Project[]): InterviewStore {
     },
     selectionForProject: (slug) => memory.get(slug) ?? firstSelection(slug),
     firstSelection,
+    clear() {
+      const url = `${location.pathname}${location.search}`;
+      history.replaceState({ interview: null }, "", url);
+      lastSyncedHref = location.href;
+    },
     consumeInitialHash() {
       const matched = initialHashMatched;
       initialHashMatched = false;
@@ -225,7 +232,7 @@ export function getInterviewStore(scopeKey: string, slugs: readonly string[]): I
   let store = stores.get(scopeKey);
   if (!store) {
     const scope = slugs
-      .map((slug) => projects.find((p) => p.slug === slug))
+      .map((slug) => interviewSubjects.find((p) => p.slug === slug))
       .filter((p): p is Project => Boolean(p));
     if (scope.length === 0) throw new Error(`Interview scope "${scopeKey}" has no projects`);
     store = createInterviewStore(scope);

@@ -24,6 +24,7 @@ export const projects: Project[] = [
   {
     slug: "tywin",
     name: "Tywin AI",
+    aliases: ["tywin", "tywin ai", "night shift", "stockroom"],
     tone: "lime",
     summary:
       "Investigates failing pull requests, tests proposed repairs locally and leaves the decision to the developer.",
@@ -133,6 +134,14 @@ export const projects: Project[] = [
       questions: [
         {
           id: "example-repair",
+          aliases: ["show me a bug tywin fixed", "what bug did tywin fix", "bug it fixed", "example of a fix", "a fix tywin made", "search bug", "what did it repair"],
+          artifact: {
+            kind: "test-result",
+            title: "PR #3 · product search regression",
+            rows: [{ label: "Original test suite", before: "130 / 133 passing", after: "133 / 133 passing" }],
+            note: "Controlled demo on a test repository. The patch was validated locally and not applied.",
+            link: { label: "See PR #3 in the run report", href: TYWIN_RUN_REPORT },
+          },
           topic: "Controlled demo",
           question: "Can you show me a bug Tywin fixed?",
           answer:
@@ -143,6 +152,18 @@ export const projects: Project[] = [
         {
           // Kept from the earlier site; it now matches the README's validation rules.
           id: "tests",
+          aliases: ["how was it verified", "how did you verify it", "how did you test it", "how was the fix tested", "did it delete tests", "did it remove tests", "cheat the tests", "validation"],
+          artifact: {
+            kind: "steps",
+            title: "What a repair must pass",
+            steps: [
+              { title: "Edits stay in approved paths", detail: "Checked before the Reviewer sees the diff" },
+              { title: "Separate Reviewer approves", detail: "A different specialist from the one that wrote the fix" },
+              { title: "Original suite passes", detail: "Same test inventory, re-run on the patched copy" },
+              { title: "Still only evidence", detail: "A person decides whether to apply it" },
+            ],
+            link: { label: "Read the validation rules", href: TYWIN_README },
+          },
           topic: "Validation",
           question: "How do you know the repair didn’t just remove failing tests?",
           answer:
@@ -152,6 +173,18 @@ export const projects: Project[] = [
         },
         {
           id: "merge",
+          aliases: ["can it merge", "does it merge code", "will it push to my repo", "does it commit", "permission to merge", "who approves the patch"],
+          artifact: {
+            kind: "steps",
+            title: "Local patch, human approval",
+            steps: [
+              { title: "Validated patch on your machine", detail: "Unapplied; nothing is pushed" },
+              { title: "You review it", detail: "Diff, test counts and the Reviewer's findings" },
+              { title: "Approve & Commit, if you choose", detail: "You confirm in your own terminal" },
+              { title: "You merge on GitHub", detail: "Tywin never merges" },
+            ],
+            link: { label: "Read the README", href: TYWIN_README },
+          },
           topic: "Human review",
           question: "Can it merge my code?",
           answer:
@@ -161,6 +194,18 @@ export const projects: Project[] = [
         },
         {
           id: "duplicate-jobs",
+          aliases: ["duplicate jobs", "same pr twice", "deduplication", "sqlite queue"],
+          artifact: {
+            kind: "steps",
+            title: "How a job is identified",
+            steps: [
+              { title: "Repository" },
+              { title: "Pull request number" },
+              { title: "Base commit" },
+              { title: "Head commit", detail: "Same four values again → no new job" },
+            ],
+            link: { label: "Read the architecture notes", href: TYWIN_README },
+          },
           topic: "SQLite",
           question: "What stops duplicate jobs?",
           answer:
@@ -170,6 +215,7 @@ export const projects: Project[] = [
         },
         {
           id: "new-commit",
+          aliases: ["new commit", "push new code", "new push", "head commit changes"],
           topic: "Revisions",
           question: "What happens if someone pushes new code?",
           answer:
@@ -178,6 +224,19 @@ export const projects: Project[] = [
         },
         {
           id: "interrupted-runs",
+          aliases: ["crash", "crashes", "interrupted", "killed", "recovery", "checkpoint", "pull the plug", "resume"],
+          artifact: {
+            kind: "steps",
+            title: "Pull-the-plug recovery on PR #1",
+            badge: "Separate recovery test · not the overnight run",
+            steps: [
+              { title: "Investigator finishes", detail: "Checkpoint saved: input, detect, investigate" },
+              { title: "Worker killed with SIGKILL", detail: "Right after the checkpoint" },
+              { title: "Same run resumes", detail: "Investigator not called again" },
+              { title: "Repair Engineer, then Reviewer", detail: "14 failing tests → 0, same inventory" },
+            ],
+            link: { label: "See the recovery test", href: TYWIN_RECOVERY },
+          },
           topic: "Checkpoints",
           question: "What happens if a run is interrupted?",
           answer:
@@ -187,6 +246,7 @@ export const projects: Project[] = [
         },
         {
           id: "uncertain-call",
+          aliases: ["stops during a model request", "model call interrupted", "billed twice", "charged twice"],
           topic: "Cost control",
           question: "What if the worker stops during a model request?",
           answer:
@@ -195,6 +255,19 @@ export const projects: Project[] = [
         },
         {
           id: "results",
+          aliases: ["what did the demo prove", "overnight results", "night shift results", "how many tests", "results"],
+          artifact: {
+            kind: "figures",
+            title: "Six-hour Night Shift · 22 December 2026",
+            figures: [
+              { value: "6", label: "pull requests handled" },
+              { value: "5", label: "validated local repairs" },
+              { value: "55", label: "previously failing tests now pass" },
+              { value: "0", label: "patches pushed or merged" },
+            ],
+            note: "Controlled demo with deliberately introduced regressions, not a production success rate.",
+            link: { label: "Read the run report", href: TYWIN_RUN_REPORT },
+          },
           topic: "Recorded run",
           question: "What did the overnight demo actually prove?",
           answer:
@@ -204,6 +277,14 @@ export const projects: Project[] = [
         },
         {
           id: "healthy",
+          aliases: ["healthy pr", "sixth pr", "no ai needed", "skipped the model"],
+          artifact: {
+            kind: "test-result",
+            title: "PR #6 · baseline already passing",
+            rows: [{ label: "Original test suite", before: "135 / 135 passing", after: "No change needed" }],
+            note: "No specialist ran, so no model request was made.",
+            link: { label: "See the run report", href: TYWIN_RUN_REPORT },
+          },
           topic: "Baseline tests",
           question: "Why didn’t the sixth PR need AI?",
           answer:
@@ -212,6 +293,7 @@ export const projects: Project[] = [
         },
         {
           id: "scope",
+          aliases: ["any codebase", "which languages", "what does it support", "limitations", "python support"],
           topic: "Limitations",
           question: "Can it work on any codebase?",
           answer:
@@ -220,6 +302,7 @@ export const projects: Project[] = [
         },
         {
           id: "workflow",
+          aliases: ["three roles", "investigator", "repair engineer", "reviewer", "how does it work", "architecture"],
           topic: "Workflow",
           question: "Why split the job into three roles?",
           answer:
@@ -233,6 +316,7 @@ export const projects: Project[] = [
   {
     slug: "sentinel-forecast",
     name: "Sentinel Forecast",
+    aliases: ["sentinel", "sentinel forecast", "sih", "smart india hackathon", "cybersecurity", "cyber security", "cyber attack", "attack forecasting", "network attack"],
     tone: "sky",
     summary:
       "A dashboard for reviewing which network hosts may need attention and the evidence behind each forecast.",
@@ -296,6 +380,8 @@ export const projects: Project[] = [
       questions: [
         {
           id: "contribution",
+          aliases: ["what did you personally build on the sih project", "what did you build on sih", "your role", "your part", "what did you do", "which parts", "your contribution", "what did you work on"],
+          artifact: { kind: "contribution", title: "My confirmed contribution" },
           topic: "My role",
           question: "Which parts did you work on?",
           answer:
@@ -304,6 +390,13 @@ export const projects: Project[] = [
         },
         {
           id: "analyst",
+          aliases: ["what does it show", "dashboard", "what does an analyst see", "demo", "live app"],
+          artifact: {
+            kind: "link",
+            title: "The live dashboard",
+            body: "The team’s deployed app: host risk in short time windows, with the evidence behind each warning.",
+            link: { label: "Open the live app", href: SENTINEL_LIVE },
+          },
           topic: "Product walkthrough",
           question: "What does an analyst see?",
           answer:
@@ -313,6 +406,7 @@ export const projects: Project[] = [
         },
         {
           id: "forecast",
+          aliases: ["confirmed incident", "is it accurate", "false positive", "prediction"],
           topic: "Interpretation",
           question: "Is a forecast the same as a confirmed incident?",
           answer:
@@ -321,6 +415,7 @@ export const projects: Project[] = [
         },
         {
           id: "audit",
+          aliases: ["audit", "check a warning later", "tamper", "offline verification"],
           topic: "Audit record",
           question: "How can someone check a warning later?",
           answer:
@@ -333,6 +428,7 @@ export const projects: Project[] = [
   {
     slug: "course-platform",
     name: "Course Platform",
+    aliases: ["course platform", "course", "courses", "lms", "learning platform", "learning management"],
     tone: "mint",
     summary:
       "Creators publish and sell courses. Learners sign in, open protected lessons and track their progress.",
@@ -391,14 +487,22 @@ export const projects: Project[] = [
       questions: [
         {
           id: "what-i-built",
+          aliases: ["what did you build yourself", "what did you build", "your role", "what did you do", "responsibilities"],
+          artifact: { kind: "contribution", title: "What I handled" },
           topic: "My role",
           question: "What did you build yourself?",
           answer:
             "I handled the requirements, development, customization, deployment and handoff. That covered authentication, course management, payments, lesson access and progress tracking.",
-          followUps: ["delivery"],
+          followUps: ["demo", "delivery"],
         },
         {
           id: "creators",
+          aliases: ["creator", "instructor", "teacher", "sell courses", "publish courses"],
+          artifact: {
+            kind: "steps",
+            title: "Creator journey",
+            steps: [{ title: "Organize lessons" }, { title: "Publish a course" }, { title: "Sell access" }],
+          },
           topic: "Creator tools",
           question: "What can a course creator do?",
           answer: "Organize lessons into courses, publish them and sell access to learners.",
@@ -406,13 +510,31 @@ export const projects: Project[] = [
         },
         {
           id: "learners",
+          aliases: ["learner", "student", "sign in", "progress tracking", "protected lessons"],
+          artifact: {
+            kind: "steps",
+            title: "Learner journey",
+            steps: [{ title: "Sign in and pay" }, { title: "Open protected lessons" }, { title: "Track progress" }],
+          },
           topic: "Learner experience",
           question: "What can a learner do after signing in?",
           answer: "Open the course material they have access to and track their progress through the lessons.",
           followUps: ["creators"],
         },
         {
+          id: "demo",
+          aliases: ["can i see the course platform you built", "show me the course platform", "course platform demo", "walkthrough", "video", "can i see it"],
+          artifact: { kind: "video", title: "Walkthrough video", note: "3 min 39 s, hosted on Loom." },
+          topic: "Demo",
+          question: "Can I see the course platform you built?",
+          answer:
+            "Yes. The walkthrough video shows the platform itself. I handled the requirements, development, customization, deployment and handoff.",
+          followUps: ["creators", "learners"],
+        },
+        {
           id: "delivery",
+          aliases: ["deployment", "deployed", "handoff", "delivered", "finished"],
+          artifact: { kind: "contribution", title: "What I handled" },
           topic: "Delivery",
           question: "Was the work finished when the code was written?",
           answer: "No. I also customized the platform, deployed it and handled the handoff.",
@@ -423,6 +545,7 @@ export const projects: Project[] = [
   {
     slug: "fixproof",
     name: "FixProof",
+    aliases: ["fixproof", "fix proof", "sports footage", "footage", "video reuse"],
     tone: "sunflower",
     summary:
       "Helps investigators find sports footage that may have been reused, then packages the findings for review.",
@@ -497,6 +620,18 @@ export const projects: Project[] = [
       questions: [
         {
           id: "similar-footage",
+          aliases: ["how does matching work", "how do you find similar footage", "find copied footage", "matching", "opencv", "faiss"],
+          artifact: {
+            kind: "steps",
+            title: "Matching workflow",
+            steps: [
+              { title: "Reference footage", detail: "OpenCV extracts keyframes" },
+              { title: "Embeddings", detail: "MobileNetV3-Small describes each frame" },
+              { title: "Candidate matches", detail: "FAISS finds similar frames" },
+              { title: "Reviewer assessment", detail: "A person inspects each candidate" },
+            ],
+            link: { label: "See how it works", href: FIXPROOF_README },
+          },
           topic: "Video search",
           question: "How do you find similar footage?",
           answer:
@@ -506,6 +641,7 @@ export const projects: Project[] = [
         },
         {
           id: "embedding",
+          aliases: ["embedding", "mobilenet", "vector"],
           topic: "Similarity",
           question: "What’s an embedding in this project?",
           answer:
@@ -515,6 +651,7 @@ export const projects: Project[] = [
         },
         {
           id: "filter",
+          aliases: ["nearest frame", "perceptual hash", "phash", "entropy"],
           topic: "Filtering",
           question: "Is the nearest frame automatically a match?",
           answer:
@@ -524,6 +661,8 @@ export const projects: Project[] = [
         },
         {
           id: "proof",
+          aliases: ["does a match prove", "copyright", "infringement", "legal", "is it proof"],
+          artifact: { kind: "screenshot", title: "Reference beside suspect frame", note: "The screen itself states that similarity doesn’t establish infringement." },
           topic: "Human review",
           question: "Does a match prove someone copied a video?",
           answer:
@@ -533,6 +672,7 @@ export const projects: Project[] = [
         },
         {
           id: "email",
+          aliases: ["send a notice", "email automatically", "takedown"],
           topic: "Approval",
           question: "Does it send a notice on its own?",
           answer:
@@ -541,6 +681,7 @@ export const projects: Project[] = [
         },
         {
           id: "takeaways",
+          aliases: ["report", "download", "evidence package", "pdf", "signed", "what do investigators get"],
           topic: "Evidence",
           question: "What can an investigator take away?",
           answer:
@@ -550,6 +691,7 @@ export const projects: Project[] = [
         },
         {
           id: "stack",
+          aliases: ["tech stack", "fastapi", "architecture", "backend"],
           topic: "Architecture",
           question: "Where do the video analysis and the web app meet?",
           answer:
@@ -562,6 +704,7 @@ export const projects: Project[] = [
   {
     slug: "voltix",
     name: "VOLTIX",
+    aliases: ["voltix", "hacksmart", "ev charging", "battery swap", "charging station"],
     tone: "coral",
     summary:
       "An operations copilot for EV charging and battery-swap stations that brings queues, equipment health and battery supply into one view.",
@@ -613,6 +756,8 @@ export const projects: Project[] = [
       questions: [
         {
           id: "responsibility",
+          aliases: ["what did you build", "your role", "your part", "what did you do", "which parts", "your contribution", "what did you work on"],
+          artifact: { kind: "contribution", title: "My confirmed contribution" },
           topic: "My role",
           question: "What did you personally work on?",
           answer:
@@ -621,6 +766,19 @@ export const projects: Project[] = [
         },
         {
           id: "station-state",
+          aliases: ["station state", "snapshot", "why a snapshot", "architecture", "how does it work"],
+          artifact: {
+            kind: "steps",
+            title: "Station state flow",
+            badge: "Team’s proposed design · not measured results",
+            steps: [
+              { title: "Station signals", detail: "Logged before processing" },
+              { title: "Shared station state", detail: "Queue, charger health, batteries" },
+              { title: "Redis cache + event bus", detail: "Agents are notified" },
+              { title: "Decision and audit record" },
+            ],
+            link: { label: "Read the architecture", href: VOLTIX_README },
+          },
           topic: "Architecture",
           question: "Why keep a snapshot of each station instead of reading raw events?",
           answer:
@@ -630,6 +788,7 @@ export const projects: Project[] = [
         },
         {
           id: "events",
+          aliases: ["event flow", "station update", "redis", "event bus"],
           topic: "Event flow",
           question: "How does a station update reach the rest of the system?",
           answer:
@@ -639,6 +798,7 @@ export const projects: Project[] = [
         },
         {
           id: "decision",
+          aliases: ["charger fault", "charger in trouble", "maintenance", "self healing"],
           topic: "Maintenance",
           question: "What happens if a charger is in trouble?",
           answer:
@@ -647,6 +807,7 @@ export const projects: Project[] = [
         },
         {
           id: "offline",
+          aliases: ["offline", "connectivity", "network drops"],
           topic: "Offline design",
           question: "What does an operator see if connectivity drops?",
           answer:
@@ -655,6 +816,17 @@ export const projects: Project[] = [
         },
         {
           id: "data",
+          aliases: ["real data", "live network", "tested", "evaluated", "synthetic", "measured results"],
+          artifact: {
+            kind: "facts",
+            title: "What the documentation shows",
+            facts: [
+              { label: "Data", value: "Synthetic, simulated scenarios" },
+              { label: "Live charging network", value: "Not evaluated" },
+              { label: "Measured downtime reduction", value: "None claimed" },
+            ],
+            link: { label: "Read the data strategy", href: VOLTIX_README },
+          },
           topic: "Limits",
           question: "Was this evaluated on a live charging network?",
           answer:
@@ -668,6 +840,7 @@ export const projects: Project[] = [
   {
     slug: "clarna",
     name: "Clarna",
+    aliases: ["clarna", "website builder", "site builder"],
     tone: "lilac",
     summary: "A website builder that turns a plain-English description into a working web page.",
     category: "AI website builder",
@@ -717,6 +890,18 @@ export const projects: Project[] = [
       questions: [
         {
           id: "brief",
+          aliases: ["how does it work", "what do you give it", "prompt", "how do you start"],
+          artifact: {
+            kind: "steps",
+            title: "Prompt to preview",
+            steps: [
+              { title: "Prompt", detail: "A plain-English description" },
+              { title: "Background job", detail: "Inngest runs the coding agent" },
+              { title: "E2B sandbox", detail: "Files written and commands run" },
+              { title: "Preview + code view", detail: "The live page and its files" },
+            ],
+            link: { label: "See the generation function", href: "https://github.com/varunchauhan12/Clarna/blob/main/inngest/functions.ts" },
+          },
           topic: "Product",
           question: "What does someone give Clarna to start a website?",
           answer:
@@ -726,6 +911,8 @@ export const projects: Project[] = [
         },
         {
           id: "ui",
+          aliases: ["what did you build", "your role", "your part", "what did you do", "which parts"],
+          artifact: { kind: "contribution", title: "What I built" },
           topic: "My role",
           question: "What did you build yourself?",
           answer:
@@ -734,6 +921,7 @@ export const projects: Project[] = [
         },
         {
           id: "runtime",
+          aliases: ["sandbox", "where does it run", "e2b", "preview"],
           topic: "Preview",
           question: "Where does the generated work run?",
           answer:
@@ -746,6 +934,7 @@ export const projects: Project[] = [
         },
         {
           id: "failure",
+          aliases: ["fails", "error", "goes wrong"],
           topic: "Error state",
           question: "What happens if generation fails?",
           answer:
@@ -757,6 +946,7 @@ export const projects: Project[] = [
         },
         {
           id: "stack",
+          aliases: ["tech stack", "technologies", "what is it built with"],
           topic: "Dependencies",
           question: "What technologies does Clarna use?",
           answer:
