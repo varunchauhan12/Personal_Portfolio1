@@ -1,0 +1,105 @@
+.item {
+  position: relative;
+  transition: background-color var(--dur-content) var(--ease-out);
+}
+
+.item[data-open] {
+  background: color-mix(in srgb, var(--tone, var(--lime)) 16%, transparent);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.heading {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+}
+
+.toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+  padding: clamp(1.1rem, 2.5vw, 1.5rem) clamp(0.5rem, 1.5vw, 1rem);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toggle > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Plus that turns into a cross */
+.icon {
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: 0.1rem;
+  border: var(--stroke) solid currentColor;
+  border-radius: 50%;
+  transition:
+    background-color var(--dur-button) var(--ease-out),
+    transform var(--dur-accordion) var(--ease-spring);
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.85rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.toggle:hover .icon {
+  background: var(--tone, var(--lime));
+}
+
+.item[data-open] .icon {
+  background: var(--tone, var(--lime));
+  transform: rotate(135deg);
+}
+
+.body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-accordion) var(--ease-in-out);
+}
+
+.item[data-open] .body {
+  grid-template-rows: 1fr;
+}
+
+.bodyInner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+  transition:
+    opacity var(--dur-content) var(--ease-out),
+    transform var(--dur-content) var(--ease-out);
+}
+
+.item[data-open] .bodyInner {
+  opacity: 1;
+  transform: none;
+  transition-delay: 90ms;
+}

@@ -21,44 +21,18 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(3.5rem, 12vw, 11rem);
-  line-height: 0.86;
+  line-height: 0.94;
   text-transform: uppercase;
   color: var(--on-dark);
 }
 
-.offers {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.message {
+  max-width: 44ch;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--ink-line);
-}
-
-.offer {
-  display: grid;
-  gap: 0.4rem;
-  align-content: start;
-  padding: 1.25rem 1.5rem 1.25rem 0;
-  color: var(--on-dark-muted);
-}
-
-.offer + .offer {
-  padding-left: 1.5rem;
-  border-left: 1px solid var(--ink-line);
-}
-
-.offerNum {
-  color: var(--lime);
-}
-
-.offerTitle {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  line-height: 1;
-  text-transform: uppercase;
   color: var(--on-dark);
+  font-size: clamp(1.2rem, 2.1vw, 1.6rem);
+  line-height: 1.45;
 }
 
 .emailBlock {
@@ -171,19 +145,6 @@
 
 .top:hover > :global(.arrow) {
   transform: translateY(-3px);
-}
-
-@media (max-width: 48rem) {
-  .offers {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .offer,
-  .offer + .offer {
-    padding: 1rem 0;
-    border-left: 0;
-    border-bottom: 1px solid var(--ink-line);
-  }
 }
 
 @keyframes enter-fade {

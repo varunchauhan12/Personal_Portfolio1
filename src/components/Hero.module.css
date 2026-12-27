@@ -99,33 +99,12 @@
   max-width: 46ch;
 }
 
-.availability {
-  display: flex;
-  align-items: baseline;
-  gap: 0.65rem;
+/* What I'm exploring now: a lime rule beside it keeps the accent without a status dot. */
+.currently {
   max-width: 44ch;
+  padding-left: 0.85rem;
+  border-left: 4px solid var(--lime);
   font-weight: 600;
-}
-
-/* A calm status dot: a ring settles once on arrival, then stays still. */
-.dot {
-  position: relative;
-  flex: none;
-  width: 0.65rem;
-  height: 0.65rem;
-  border: var(--stroke) solid var(--ink);
-  border-radius: 50%;
-  background: var(--lime);
-  transform: translateY(0.05em);
-}
-
-.dot::after {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  border: 1px solid var(--ink);
-  border-radius: 50%;
-  opacity: 0;
 }
 
 .actions {
@@ -200,21 +179,10 @@
   }
 }
 
-@keyframes ring {
-  0% {
-    opacity: 0.55;
-    transform: scale(0.6);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.6);
-  }
-}
-
 /*
  * ≈1.5s in total, each beat long enough to read:
  * VARUN rises, CHAUHAN follows, the lime block draws behind it, then the
- * introduction, availability and actions settle, and the scroll cue arrives.
+ * introduction, current focus and actions settle, and the scroll cue arrives.
  */
 [data-entrance="play"] .line1 {
   animation: rise 640ms var(--ease-out) 120ms both;
@@ -236,10 +204,6 @@
 [data-entrance="play"] .late {
   animation: settle 520ms var(--ease-out) both;
   animation-delay: calc(900ms + var(--seq) * 110ms);
-}
-
-[data-entrance="play"] .dot::after {
-  animation: ring 1000ms var(--ease-out) 1100ms 1 both;
 }
 
 [data-entrance="play"] .foot {
@@ -315,7 +279,7 @@
     line-height: 1.5;
   }
 
-  .availability {
+  .currently {
     font-size: 1rem;
   }
 

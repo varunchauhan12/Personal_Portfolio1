@@ -10,9 +10,9 @@ import { ProjectVisual } from "@/components/work/ProjectVisual";
 import { SiteHeader } from "@/components/SiteHeader";
 import { safeHref, validEmail } from "@/content/links";
 import { profile } from "@/content/profile";
+import { ogImages } from "@/content/site";
 import { publicProof } from "@/content/proof";
 import { getProject, projects, workOrder } from "@/content/projects";
-import { existingPublicHref } from "@/content/public-files";
 import type { Project } from "@/content/types";
 import styles from "./page.module.css";
 
@@ -31,7 +31,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: `${project.name} · ${profile.name}`,
     description: project.summary,
-    openGraph: { title: `${project.name} · ${profile.name}`, description: project.summary },
+    alternates: { canonical: `/work/${project.slug}` },
+    openGraph: {
+      title: `${project.name} · ${profile.name}`,
+      description: project.summary,
+      url: `/work/${project.slug}`,
+      ...ogImages,
+    },
   };
 }
 
@@ -55,7 +61,6 @@ export default async function CaseStudy(props: Props) {
   if (!project) notFound();
 
   const email = validEmail(profile.contact.email);
-  const resumeHref = existingPublicHref(profile.resumeUrl);
   const proof = publicProof(project.links);
   const next = nextProject(project.slug);
   const decisionHref = safeHref(project.decision?.evidence?.href);
@@ -68,8 +73,6 @@ export default async function CaseStudy(props: Props) {
       <SiteHeader
         name={profile.name}
         base="/"
-        hasInterview
-        resumeHref={resumeHref}
         hasContact={Boolean(email)}
       />
       <main id="main">

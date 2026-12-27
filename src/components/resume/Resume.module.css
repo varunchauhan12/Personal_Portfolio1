@@ -1,0 +1,675 @@
+/* ---------- Sticky bar: view switch and section links ---------- */
+.bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 30;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: var(--stroke) solid var(--ink);
+}
+
+.barInner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0.55rem var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.switchThumb {
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: var(--ink);
+  transition: transform var(--dur-content) var(--ease-spring);
+}
+
+.switch[data-value="recruiter"] .switchThumb {
+  transform: translateX(100%);
+}
+
+.switchOption {
+  position: relative;
+  z-index: 1;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-button) var(--ease-out);
+}
+
+.switchOption[aria-pressed="true"] {
+  color: var(--paper);
+}
+
+.switchOption:focus-visible {
+  outline-offset: 1px;
+}
+
+.sectionNav {
+  min-width: 0;
+  flex: 1;
+}
+
+.sectionNav ul {
+  display: flex;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0.15rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent 0, #000 0.75rem, #000 calc(100% - 1.5rem), transparent 100%);
+}
+
+.sectionNav ul::-webkit-scrollbar {
+  display: none;
+}
+
+.sectionNav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: var(--stroke) solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-button) var(--ease-out),
+    border-color var(--dur-button) var(--ease-out);
+}
+
+.sectionNav a:hover {
+  border-color: var(--ink);
+}
+
+.sectionNav a[aria-current] {
+  background: var(--lime);
+  border-color: var(--ink);
+}
+
+.printWrap {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.print {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 999px;
+  background: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-button) var(--ease-out),
+    color var(--dur-button) var(--ease-out);
+}
+
+.print:hover {
+  background: var(--ink);
+  color: var(--lime);
+}
+
+/* ---------- Views ---------- */
+.interactive,
+.recruiter {
+  animation: view-in var(--dur-content) var(--ease-out) both;
+}
+
+.recruiter {
+  display: none;
+}
+
+:global(html[data-resume-view="recruiter"]) .interactive {
+  display: none;
+}
+
+:global(html[data-resume-view="recruiter"]) .recruiter {
+  display: block;
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+/* ---------- Layout ---------- */
+.inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section {
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+}
+
+.deep {
+  background: var(--paper-deep);
+}
+
+.dark {
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.sectionHead {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: baseline;
+}
+
+.index > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.index > span:first-child::after {
+  content: "";
+  width: 2.5rem;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.kicker {
+  color: var(--muted);
+}
+
+.dark .kicker {
+  color: var(--on-dark-muted);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 6.25rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+
+.sectionLede {
+  max-width: 62ch;
+  margin: calc(-1 * clamp(0.75rem, 2vw, 1.25rem)) 0 clamp(1.5rem, 3vw, 2.25rem);
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Animated divider between cream sections */
+.divider {
+  display: block;
+  width: calc(min(var(--max), 100%) - 2 * var(--gutter));
+  height: var(--stroke);
+  margin: 0 auto;
+  border: 0;
+  background: var(--ink);
+  transition: transform calc(var(--dur-reveal) + 300ms) var(--ease-out);
+}
+
+/* ---------- Introduction ---------- */
+.intro {
+  padding: clamp(1.25rem, 3vw, 2rem) 0 clamp(2.5rem, 5vw, 4rem);
+  border-bottom: var(--stroke) solid var(--ink);
+}
+
+.introTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.back {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.download {
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
+}
+
+.introLabel {
+  margin-bottom: 0.75rem;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.2rem, 9.2vw, 8.75rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+
+.name > [data-reveal="mask"] {
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+/* A one-time entrance for the name; the scroll-reveal system skips content already on screen. */
+.name > [data-reveal="mask"] > span {
+  animation: name-rise calc(var(--dur-reveal) + 140ms) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+.name :global(.marker) {
+  animation: marker-draw calc(var(--dur-reveal) + 200ms) var(--ease-out) 380ms both;
+}
+
+@keyframes name-rise {
+  from {
+    transform: translate3d(0, 110%, 0);
+  }
+}
+
+@keyframes marker-draw {
+  from {
+    background-size: 0% calc(100% - 0.1em);
+  }
+}
+
+.introGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  animation: enter-up var(--dur-reveal) var(--ease-out) 240ms both;
+}
+
+.summary {
+  max-width: 54ch;
+  font-size: clamp(1.08rem, 1.5vw, 1.28rem);
+  line-height: 1.55;
+}
+
+.facts {
+  display: grid;
+  margin: 0;
+  border-top: var(--stroke) solid var(--ink);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(22, 21, 15, 0.18);
+}
+
+.facts dt {
+  padding-top: 0.2rem;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
+  padding: 1rem 0 0;
+  list-style: none;
+  border-top: var(--stroke) solid var(--ink);
+  font-weight: 500;
+  animation: enter-up var(--dur-reveal) var(--ease-out) 360ms both;
+}
+
+.emailItem {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.copyWrap {
+  display: inline-flex;
+}
+
+.copy {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--dur-button) var(--ease-out);
+}
+
+.copy:hover,
+.copy[data-state="copied"] {
+  background: var(--lime);
+}
+
+/* ---------- Education ---------- */
+.education {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: end;
+  padding-top: 1.25rem;
+  border-top: var(--stroke) solid var(--ink);
+}
+
+.eduName {
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.eduDegree {
+  margin-top: 0.6rem;
+  font-size: 1.15rem;
+}
+
+.eduFacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.eduFacts dt {
+  color: var(--muted);
+}
+
+.eduFacts dd {
+  margin: 0.3rem 0 0;
+  font-weight: 500;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- How I think ---------- */
+.principles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--stroke) solid var(--ink-line);
+}
+
+.principles > li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 4fr) minmax(0, 5fr);
+  grid-template-areas:
+    "num title text"
+    "num title link";
+  gap: 0.5rem clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 3vw, 2rem) 0;
+  border-bottom: var(--stroke) solid var(--ink-line);
+}
+
+.pNum {
+  grid-area: num;
+  padding-top: 0.45rem;
+  color: var(--tone);
+}
+
+.pTitle {
+  grid-area: title;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.pText {
+  grid-area: text;
+  max-width: 52ch;
+  color: var(--on-dark-muted);
+  font-size: 1.05rem;
+}
+
+.pLink {
+  grid-area: link;
+  justify-self: start;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-top: 0.4rem;
+  color: var(--on-dark);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in srgb, var(--tone) 70%, transparent);
+  transition: text-decoration-color var(--dur-button) var(--ease-out);
+}
+
+.pLink:hover {
+  text-decoration-color: var(--tone);
+}
+
+.pDot {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--tone);
+  transform: translateY(-0.05rem);
+}
+
+/* ---------- Still have questions? ---------- */
+.questions {
+  padding: clamp(3.5rem, 9vw, 7rem) 0;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.qTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 10vw, 9rem);
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+.qLede {
+  max-width: 52ch;
+  margin: 1.25rem 0 clamp(1.75rem, 4vw, 2.75rem);
+  font-size: 1.15rem;
+}
+
+.qList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qLink {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "subject arrow"
+    "text text";
+  gap: 0.6rem;
+  height: 100%;
+  padding: 1.1rem 1.2rem 1.3rem;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: color var(--dur-button) var(--ease-out);
+}
+
+.qLink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transform: translateY(101%);
+  transition: transform var(--dur-content) var(--ease-out);
+}
+
+.qLink:hover,
+.qLink:focus-visible {
+  color: var(--lime);
+}
+
+.qLink:hover::before,
+.qLink:focus-visible::before {
+  transform: none;
+}
+
+.qSubject {
+  grid-area: subject;
+}
+
+.qLink > :global(.arrow) {
+  grid-area: arrow;
+}
+
+.qText {
+  grid-area: text;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.qMore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 500;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 60rem) {
+  .introGrid,
+  .education {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .principles > li {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    grid-template-areas:
+      "num title"
+      "num text"
+      "num link";
+  }
+}
+
+@media (max-width: 40rem) {
+  .barInner {
+    gap: 0.5rem;
+    padding-left: 0.75rem;
+    padding-right: 0.5rem;
+  }
+
+  .switchOption {
+    padding: 0 0.7rem;
+    font-size: 0.66rem;
+  }
+
+  /* "Interactive view" → "Interactive" on phones; the group is still labelled "Résumé view". */
+  .viewWord {
+    display: none;
+  }
+
+  .qList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eduFacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facts > div {
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+  }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .bar,
+  .interactive {
+    display: none !important;
+  }
+
+  .recruiter {
+    display: block !important;
+    animation: none;
+  }
+}

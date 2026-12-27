@@ -2,15 +2,37 @@
 node_modules
 .next
 out
+.netlify
 next-env.d.ts
 *.tsbuildinfo
 
-# Secrets and local environment (none exist today; keep it that way)
+# Secrets and local environment. Only the placeholder template is public.
 .env*
+!.env.example
 *.pem
+*.key
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
 
 # Design references: screenshots of another person's site, not to be published
 inspiration/
+
+# Local working files: recordings, screenshots, backups and drafts
+recordings/
+screenshots/
+backups/
+*.bak
+*.orig
+drafts/
+notes/
+*.draft.*
+*.mp4
+*.mov
+*.webm
 
 # OS / editor noise
 .DS_Store

@@ -44,9 +44,8 @@ export function Hero({ profile }: Props) {
           <p className={`${styles.intro} ${styles.seq}`} style={{ "--seq": 2 } as React.CSSProperties}>
             {profile.intro}
           </p>
-          <p className={`${styles.availability} ${styles.late}`} style={{ "--seq": 0 } as React.CSSProperties}>
-            <span className={styles.dot} aria-hidden="true" />
-            {profile.availability}
+          <p className={`${styles.currently} ${styles.late}`} style={{ "--seq": 0 } as React.CSSProperties}>
+            {profile.currently}
           </p>
           <div className={`${styles.actions} ${styles.late}`} style={{ "--seq": 1 } as React.CSSProperties}>
             <a className="btn btn-primary" href="#work">

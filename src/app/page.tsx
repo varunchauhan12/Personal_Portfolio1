@@ -29,8 +29,6 @@ export default function Home() {
       <SiteHeader
         name={profile.name}
         base=""
-        hasInterview
-        resumeHref={resumeHref}
         hasContact={Boolean(email)}
       />
       <main id="main">

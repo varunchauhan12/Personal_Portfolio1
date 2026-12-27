@@ -27,6 +27,11 @@ export type InterviewQuestion = {
   aliases?: string[];
   /** The artifact shown beside this answer in the full interview. */
   artifact?: EvidenceArtifact;
+  /**
+   * Kept so old shared links and typed questions still get an answer, but not
+   * listed in "Browse all questions" or offered as a suggestion.
+   */
+  retired?: boolean;
 };
 
 /**
@@ -187,6 +192,11 @@ export type Achievement = {
   project?: string;
   link?: { label: string; href: string };
   kind: "award" | "practice" | "interest";
+  /** Year of the result, only when confirmed. */
+  year?: string;
+  /** Optional certificate or official result page. Hidden when absent. */
+  certificate?: EvidenceLink;
+  resultLink?: EvidenceLink;
 };
 
 export type ProfileLink = {
@@ -202,7 +212,8 @@ export type Profile = {
   location: string;
   headline: string;
   intro: string;
-  availability: string;
+  /** One line on what I'm exploring now, shown under the hero introduction. */
+  currently: string;
   /** Site path inside /public (shown only if the file exists) or a full https:// URL. */
   resumeUrl?: string;
   /** Public profiles. Only real, supplied URLs. LinkedIn stays out until supplied. */
@@ -214,7 +225,8 @@ export type Profile = {
   };
   contact: {
     heading: string;
-    offers: { title: string; detail: string }[];
+    /** A short, personal invitation under the heading. */
+    message: string;
     email?: string;
   };
 };

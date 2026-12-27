@@ -37,6 +37,9 @@ const settle = (t: Turn): Turn => (t.animate || t.loading ? { ...t, animate: fal
 
 type CopyState = { turn: number; state: "copied" | "failed"; url: string } | null;
 
+/** Reply to questions about rates, hiring or availability: no terms are published here. */
+const CONTACT_REPLY = "For current availability and potential opportunities, you can reach Varun directly.";
+
 const keyOf = (r: Ref) => `${r.project}/${r.question}`;
 
 export function Conversation({ email }: { email?: string }) {
@@ -128,7 +131,7 @@ export function Conversation({ email }: { email?: string }) {
       } else if (result.kind === "clarify") setAnnouncement(result.prompt);
       else if (result.kind === "suggest") setAnnouncement("I’m not sure I have that exact answer. Here are close questions.");
       else if (result.kind === "missing")
-        setAnnouncement(result.reason === "rates" ? "I haven’t written an answer about rates." : "I don’t have a reviewed answer for that yet.");
+        setAnnouncement(result.reason === "rates" ? CONTACT_REPLY : "I don’t have a reviewed answer for that yet.");
     },
     [questionOf],
   );
@@ -278,6 +281,7 @@ export function Conversation({ email }: { email?: string }) {
       .map((s) => ({
         subject: s,
         questions: s.interview.questions.filter((q) => {
+          if (q.retired) return false;
           if (!terms.length) return true;
           const hay = normalize([s.name, ...(s.aliases ?? []), q.question, q.topic ?? "", ...(q.aliases ?? [])].join(" ")).split(" ");
           // Every typed word must start a word in the question, its aliases or its project.
@@ -500,7 +504,7 @@ export function Conversation({ email }: { email?: string }) {
                     {r.kind === "missing" && (
                       <p className={styles.replyText}>
                         {r.reason === "rates"
-                          ? "I haven’t written an answer about rates here. Email me with what you need and I’ll reply."
+                          ? CONTACT_REPLY
                           : "I don’t have a reviewed answer for that yet. Try one of these, or ask me directly."}
                       </p>
                     )}
@@ -556,7 +560,7 @@ export function Conversation({ email }: { email?: string }) {
             className={styles.input}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            placeholder={scope ? `Ask about ${subjectOf(scope)?.name}…` : "Ask about a project, my role, skills or availability…"}
+            placeholder={scope ? `Ask about ${subjectOf(scope)?.name}…` : "Ask about a project, my role, skills or decisions…"}
             autoComplete="off"
             enterKeyHint="send"
             maxLength={200}

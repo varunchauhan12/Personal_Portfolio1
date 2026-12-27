@@ -323,36 +323,32 @@ html[data-motion="ready"] [data-reveal="line"]:not([data-shown]) {
   transform-origin: left;
 }
 
-/* Lime marker behind a phrase: the fill draws in; the text never moves. */
+/* Charts: the numbers are readable at once; only their bars grow in (see each chart's CSS). */
+html[data-motion="ready"] [data-reveal="chart"]:not([data-shown]) {
+  opacity: 1;
+  transform: none;
+}
+
+/*
+ * Lime marker behind a phrase: the fill draws in; the text never moves.
+ * A background (not a pseudo-element) so it also covers phrases that wrap
+ * onto a second line; each line's fill draws from its left edge.
+ */
 .marker {
-  position: relative;
-  z-index: 0;
-  background: none;
   color: inherit;
   padding: 0 0.12em;
   margin: 0 -0.04em;
+  background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 0.08em / 100% calc(100% - 0.1em);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-}
-
-.marker::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0.08em 0 0.02em;
-  background: var(--lime);
-  transform-origin: left;
-  transition: transform calc(var(--dur-reveal) + 120ms) var(--ease-out);
+  transition: background-size calc(var(--dur-reveal) + 120ms) var(--ease-out);
   transition-delay: calc(var(--i, 0) * var(--stagger) + 180ms);
 }
 
 html[data-motion="ready"] [data-reveal="marker"]:not([data-shown]) {
   opacity: 1;
   transform: none;
-}
-
-html[data-motion="ready"] [data-reveal="marker"]:not([data-shown])::before {
-  transform: scaleX(0);
+  background-size: 0% calc(100% - 0.1em);
 }
 
 /* Shared enter animation for content that swaps in place (answers, overviews). */
@@ -410,7 +406,8 @@ html[data-reduce-motion="true"] *::after {
     border: 1px solid ButtonText;
   }
 
-  .marker::before {
-    background: Highlight;
+  .marker {
+    background-image: linear-gradient(Highlight, Highlight);
+    color: HighlightText;
   }
 }

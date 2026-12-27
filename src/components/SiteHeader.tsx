@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { HeaderShell } from "./header/HeaderShell";
-import { InterviewLink } from "./InterviewLink";
 import styles from "./SiteHeader.module.css";
 
 type Props = {
   name: string;
   /** "" on the homepage (plain #anchors); "/" on case studies (links back home). */
   base: "" | "/";
-  hasInterview: boolean;
-  resumeHref?: string;
+  /** The page this header is on, marked as the current page in the nav. */
+  current?: "interview" | "resume";
   hasContact: boolean;
 };
 
@@ -17,7 +16,7 @@ const SECTIONS = [
   { label: "About", id: "about" },
 ] as const;
 
-export function SiteHeader({ name, base, hasInterview, resumeHref, hasContact }: Props) {
+export function SiteHeader({ name, base, current, hasContact }: Props) {
   const href = (id: string) => `${base}#${id}`;
   return (
     <HeaderShell
@@ -35,25 +34,23 @@ export function SiteHeader({ name, base, hasInterview, resumeHref, hasContact }:
               </Link>
             </li>
           ))}
-          {hasInterview && (
-            <li>
-              <InterviewLink className={styles.link} navId="the-open-interview">
-                Interview
-              </InterviewLink>
-            </li>
-          )}
+          <li>
+            {/* Always the full interview page: one short, shareable URL. Its marker shows there (id="interview"). */}
+            <Link className={styles.link} href="/interview" data-nav="interview" aria-current={current === "interview" ? "page" : undefined}>
+              Interview
+            </Link>
+          </li>
           <li>
             <Link className={styles.link} href={href("achievements")} data-nav="achievements">
               Achievements
             </Link>
           </li>
-          {resumeHref && (
-            <li>
-              <a className={styles.link} href={resumeHref} target="_blank" rel="noopener noreferrer">
-                Résumé<span className="visually-hidden"> (PDF, opens in a new tab)</span>
-              </a>
-            </li>
-          )}
+          <li>
+            {/* The résumé page; its marker shows while it's open (the page has id="resume"). */}
+            <Link className={styles.link} href="/resume" data-nav="resume" aria-current={current === "resume" ? "page" : undefined}>
+              Résumé
+            </Link>
+          </li>
         </ul>
       }
       cta={

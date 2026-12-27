@@ -7,9 +7,16 @@ const visitedPaths = new Set<string>();
 let firstPath: string | null = null;
 let heroPlayed = false;
 
+let currentPath: string | null = null;
+let lastPath: string | null = null;
+
 /** Called on every route render. */
 export function markRouteChange(pathname: string) {
   if (firstPath === null) firstPath = pathname;
+  if (pathname !== currentPath) {
+    lastPath = currentPath;
+    currentPath = pathname;
+  }
   // Record after reveals for this render have been decided.
   queueMicrotask(() => visitedPaths.add(pathname));
 }
@@ -34,4 +41,9 @@ export function heroShouldPlay(): boolean {
 
 export function markHeroPlayed() {
   heroPlayed = true;
+}
+
+/** The page shown before this one in this visit, if the visitor came from inside the site. */
+export function previousPath(): string | null {
+  return lastPath;
 }

@@ -40,15 +40,9 @@ export function ContactFooter({ profile, email }: Props) {
           start={1}
         />
 
-        <ul className={styles.offers}>
-          {profile.contact.offers.map((offer, i) => (
-            <li key={offer.title} className={styles.offer} data-reveal style={{ "--i": i } as React.CSSProperties}>
-              <span className={`label ${styles.offerNum}`}>{String(i + 1).padStart(2, "0")}</span>
-              <h3 className={styles.offerTitle}>{offer.title}</h3>
-              <p>{offer.detail}</p>
-            </li>
-          ))}
-        </ul>
+        <p className={styles.message} data-reveal>
+          {profile.contact.message}
+        </p>
 
         {email && (
           <div className={styles.emailBlock} data-reveal>

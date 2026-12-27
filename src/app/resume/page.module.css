@@ -1,0 +1,25 @@
+.main {
+  display: block;
+}
+
+/* ---------- Print: an A4 document, in either view ----------
+ * Only the recruiter view prints (see Recruiter.module.css). The site header,
+ * footer, skip link and every [data-print="hide"] control are left out.
+ */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm 16mm;
+  }
+
+  :global(html:has([data-resume-root])),
+  :global(html:has([data-resume-root]) body) {
+    background: #fff;
+  }
+
+  :global(html:has([data-resume-root]) body > header),
+  :global(html:has([data-resume-root]) .skip-link),
+  :global(html:has([data-resume-root]) [data-print="hide"]) {
+    display: none !important;
+  }
+}
