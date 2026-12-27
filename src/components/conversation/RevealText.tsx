@@ -60,7 +60,14 @@ export function RevealText({ text, animate, onDone }: Props) {
 
   return (
     <p className={styles.answerText} aria-hidden={done ? undefined : true}>
-      {done ? text : words.slice(0, shown).join("")}
+      {done
+        ? text
+        : // Each group fades in as it arrives; spans already shown keep their place.
+          words.slice(0, shown).map((w, i) => (
+            <span key={i} className={styles.word}>
+              {w}
+            </span>
+          ))}
       {!done && <span className={styles.cursor} aria-hidden="true" />}
     </p>
   );

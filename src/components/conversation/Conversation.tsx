@@ -628,6 +628,7 @@ function AnswerTurn({ turn, ref_, active, pair, evidenceOpen, onToggleEvidence, 
     <article
       className={`tone-${project.tone} ${styles.answer}`}
       data-active={active || undefined}
+      data-revealing={turn.animate || undefined}
       aria-label={`${project.name}: ${question.question}`}
     >
       <p className={styles.answerMeta}>

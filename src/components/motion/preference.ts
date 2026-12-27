@@ -17,12 +17,17 @@ export const REPLAY_ON_ARRIVAL_KEY = "oi-replay-intro";
 
 const SYSTEM_QUERY = "(prefers-reduced-motion: reduce)";
 
-/** Runs in <head> before the page paints. Keep it tiny and dependency-free. */
-export const MOTION_BOOT_SCRIPT = `(function(){try{var c=localStorage.getItem(${JSON.stringify(
+/**
+ * Runs in <head> before the page paints. Keep it tiny and dependency-free.
+ * There is no on-page motion control any more, so motion follows the device
+ * setting only; a choice saved by the old Motion menu is cleared so no one is
+ * stuck with it.
+ */
+export const MOTION_BOOT_SCRIPT = `(function(){try{localStorage.removeItem(${JSON.stringify(
   MOTION_STORAGE_KEY,
-)});var r=c==="reduced"||(c!=="full"&&window.matchMedia(${JSON.stringify(
+)});}catch(e){}try{var r=window.matchMedia(${JSON.stringify(
   SYSTEM_QUERY,
-)}).matches);document.documentElement.setAttribute("data-reduce-motion",r?"true":"false");}catch(e){}})();`;
+)}).matches;document.documentElement.setAttribute("data-reduce-motion",r?"true":"false");}catch(e){}})();`;
 
 export function getMotionChoice(): MotionChoice {
   try {

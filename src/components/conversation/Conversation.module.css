@@ -573,6 +573,188 @@
   color: var(--muted);
 }
 
+/* ---- Loading and arrival -------------------------------------------------
+ * An animated reply first shows a short loading card (LOAD_MS in Conversation.tsx),
+ * then the answer reveals in fading word groups, then its actions and follow-ups
+ * settle in. Reduced motion and "Show instantly" skip all of it.
+ */
+.loading {
+  position: relative;
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem 1.15rem;
+  overflow: hidden;
+  border: 1px solid rgba(244, 239, 228, 0.18);
+  border-left: 4px solid var(--tone, var(--lime));
+  border-radius: 4px 14px 14px 14px;
+  animation: fade-up var(--dur-content) var(--ease-out) both;
+}
+
+.loadingMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--on-dark-muted);
+}
+
+.loadingDot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--tone, var(--lime));
+  animation: loading-pulse 900ms var(--ease-in-out) infinite;
+}
+
+.loadingLines {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.loadingLines span,
+.skeletonTitle,
+.skeletonBlock,
+.skeletonLine {
+  display: block;
+  height: 0.8rem;
+  border-radius: 999px;
+  background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--tone, var(--lime)) 28%, transparent) 50%,
+      transparent 100%
+    )
+    0 0 / 50% 100% no-repeat,
+    rgba(244, 239, 228, 0.08);
+  animation: shimmer 1100ms var(--ease-in-out) infinite;
+}
+
+.loadingLines span:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.loadingLines span:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+/* Fills once over the loading phase, so the wait reads as progress. */
+.loadingBar {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: var(--tone, var(--lime));
+  transform-origin: left;
+  animation: loading-fill 650ms var(--ease-out) both;
+}
+
+.loading .instantButton {
+  margin-top: -0.25rem;
+}
+
+/* Answer words fade up softly as each group arrives. */
+.word {
+  animation: word-in 320ms var(--ease-out) both;
+}
+
+/* Actions wait for the reveal, then settle in. */
+.answer .actions {
+  transition:
+    opacity var(--dur-content) var(--ease-out),
+    transform var(--dur-content) var(--ease-out);
+}
+
+.answer[data-revealing] .actions {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  pointer-events: none;
+}
+
+.next {
+  animation: fade-up var(--dur-content) var(--ease-out) 80ms both;
+}
+
+.next .options > li,
+.system .options > li,
+.reply .options > li {
+  animation: fade-up var(--dur-content) var(--ease-out) both;
+}
+
+.next .options > li:nth-child(1),
+.system .options > li:nth-child(1),
+.reply .options > li:nth-child(1) {
+  animation-delay: 120ms;
+}
+
+.next .options > li:nth-child(2),
+.system .options > li:nth-child(2),
+.reply .options > li:nth-child(2) {
+  animation-delay: 190ms;
+}
+
+.next .options > li:nth-child(3),
+.system .options > li:nth-child(3),
+.reply .options > li:nth-child(3) {
+  animation-delay: 260ms;
+}
+
+.system {
+  animation: fade-up var(--dur-content) var(--ease-out) both;
+}
+
+/* Evidence panel placeholder while the answer loads. */
+.evidenceSkeleton {
+  display: grid;
+  gap: 0.8rem;
+  color: var(--ink);
+  animation: fade-up var(--dur-micro) var(--ease-out) both;
+  --tone: var(--ink);
+}
+
+.evidenceSkeleton .skeletonTitle,
+.evidenceSkeleton .skeletonBlock,
+.evidenceSkeleton .skeletonLine {
+  background-color: rgba(20, 19, 15, 0.1);
+}
+
+.skeletonTitle {
+  width: 70%;
+  height: 1.8rem;
+  border-radius: 6px;
+}
+
+.skeletonBlock {
+  height: 9rem;
+  border-radius: 10px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -100% 0, 0 0;
+  }
+  to {
+    background-position: 200% 0, 0 0;
+  }
+}
+
+@keyframes loading-pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes loading-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -637,4 +819,30 @@
   .visitor {
     max-width: 92%;
   }
+}
+
+/* Opening: heading, explanation and suggested questions arrive in sequence. */
+.title,
+.explain {
+  animation: fade-up var(--dur-reveal) var(--ease-out) both;
+}
+
+.explain {
+  animation-delay: 90ms;
+}
+
+.starters > li {
+  animation: fade-up var(--dur-content) var(--ease-out) both;
+}
+
+.starters > li:nth-child(1) {
+  animation-delay: 180ms;
+}
+
+.starters > li:nth-child(2) {
+  animation-delay: 250ms;
+}
+
+.starters > li:nth-child(3) {
+  animation-delay: 320ms;
 }

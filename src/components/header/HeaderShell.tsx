@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { REPLAY_INTRO_EVENT } from "../motion/preference";
-import { MotionMenu } from "./MotionMenu";
 import styles from "../SiteHeader.module.css";
 
 type Props = { brand: ReactNode; nav: ReactNode; cta: ReactNode };
@@ -142,7 +141,6 @@ export function HeaderShell({ brand, nav, cta }: Props) {
             {nav}
             <span ref={markerRef} className={styles.marker} aria-hidden="true" />
           </div>
-          <MotionMenu onReplay={() => setMenuOpen(false)} />
         </nav>
         <span className={styles.actions}>
           {cta}
