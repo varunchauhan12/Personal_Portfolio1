@@ -1,0 +1,6 @@
+.frame {
+  max-width: 54rem;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+}

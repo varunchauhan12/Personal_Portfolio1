@@ -1,0 +1,567 @@
+/*
+ * Sticky header with a constant layout height (--header-h). "Compact" is purely
+ * visual: the paper backdrop slides up a little, the bar follows, the name
+ * scales down and a divider appears. Transforms only; nothing reflows.
+ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header-h);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  border-bottom: 1px solid transparent;
+  transition:
+    transform var(--dur-content) var(--ease-out),
+    border-color var(--dur-content) var(--ease-out);
+}
+
+.header[data-compact] .backdrop {
+  transform: translate3d(0, -0.6rem, 0);
+  border-bottom-color: var(--ink);
+}
+
+/* Reading progress: driven by the scroll position itself, no JavaScript. */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    animation: progress linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  .header[data-compact] .progress {
+    opacity: 1;
+    transition: opacity var(--dur-content) var(--ease-out);
+  }
+}
+
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bar {
+  position: relative;
+  height: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform var(--dur-content) var(--ease-out);
+}
+
+.header[data-compact] .bar {
+  transform: translate3d(0, -0.3rem, 0);
+}
+
+/* First page of the visit: the header settles gently into place. */
+@keyframes settle-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.header[data-settle] .bar {
+  animation: settle-down 560ms var(--ease-out) both;
+}
+
+.brandWrap {
+  display: inline-flex;
+  transform-origin: left center;
+  transition: transform var(--dur-content) var(--ease-out);
+}
+
+.header[data-compact] .brandWrap {
+  transform: scale(0.9);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.listWrap {
+  position: relative;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.link:hover {
+  background: var(--paper-deep);
+}
+
+.link[aria-current] {
+  font-weight: 600;
+}
+
+/* One lime marker slides between links: a 1px bar scaled to the link's width. */
+.marker {
+  position: absolute;
+  left: 0;
+  bottom: 0.3rem;
+  width: 1px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ink);
+  transform-origin: left;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dur-content) var(--ease-spring),
+    opacity var(--dur-micro) var(--ease-out);
+}
+
+.marker::after {
+  content: "";
+  position: absolute;
+  inset: -1px 0;
+  background: var(--lime);
+  transform: scaleY(0.6);
+}
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 999px;
+  background: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-button) var(--ease-out);
+}
+
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-button) var(--ease-out);
+}
+
+.cta:hover {
+  color: var(--lime);
+}
+
+.cta:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Two lines that fold into a cross. */
+.menuIcon {
+  position: relative;
+  width: 0.9rem;
+  height: 0.55rem;
+}
+
+.menuIcon::before,
+.menuIcon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--dur-button) var(--ease-out);
+}
+
+.menuIcon::before {
+  top: 0;
+}
+
+.menuIcon::after {
+  bottom: 0;
+}
+
+.header[data-menu="open"] .menuIcon::before {
+  transform: translateY(calc(0.275rem - 0.75px)) rotate(45deg);
+}
+
+.header[data-menu="open"] .menuIcon::after {
+  transform: translateY(calc(-0.275rem + 0.75px)) rotate(-45deg);
+}
+
+/* ---------- Motion preference ---------- */
+.motion {
+  position: relative;
+}
+
+.motionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px dashed transparent;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-micro) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out);
+}
+
+.motionButton:hover,
+.motion[data-open] .motionButton {
+  border-color: var(--ink);
+}
+
+.motionValue {
+  color: var(--muted);
+}
+
+/* A wave that flattens when motion is reduced. */
+.motionIcon {
+  width: 1rem;
+  height: 0.6rem;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M1 6c3-6 5-6 8 0s5 6 9 0' fill='none' stroke='%2316150f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.motionIcon[data-reduced] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M1 6h18' fill='none' stroke='%2316150f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.motionPanel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 5;
+  display: grid;
+  gap: 0.75rem;
+  width: min(19rem, calc(100vw - 2rem));
+  padding: 0.9rem;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 14px 0 -8px rgba(22, 21, 15, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -6px, 0);
+  transition:
+    opacity var(--dur-button) var(--ease-out),
+    transform var(--dur-button) var(--ease-out),
+    visibility 0s linear var(--dur-button);
+}
+
+.motion[data-open] .motionPanel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--dur-button) var(--ease-out),
+    transform var(--dur-button) var(--ease-out),
+    visibility 0s;
+}
+
+.motionSet {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.motionLegend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+  color: var(--muted);
+}
+
+.motionOption {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.motionOption:hover {
+  background: var(--paper-deep);
+}
+
+.motionOption input {
+  margin: 0.2rem 0 0;
+  accent-color: var(--ink);
+  width: 1rem;
+  height: 1rem;
+}
+
+.motionOption:has(input:checked) {
+  background: var(--lime);
+  font-weight: 600;
+}
+
+.motionHint {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.replay {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-button) var(--ease-out),
+    color var(--dur-button) var(--ease-out);
+}
+
+.replay:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 72rem) {
+  .motionValue {
+    display: none;
+  }
+}
+
+/* ---------- Small screens: the links move into a menu panel ---------- */
+@media (max-width: 58rem) {
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .nav {
+    position: absolute;
+    top: calc(100% - 0.25rem);
+    left: var(--gutter);
+    right: var(--gutter);
+    padding: 0.5rem;
+    border: var(--stroke) solid var(--ink);
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: 0 14px 0 -8px rgba(22, 21, 15, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, -8px, 0);
+    transition:
+      opacity var(--dur-button) var(--ease-out),
+      transform var(--dur-button) var(--ease-out),
+      visibility 0s linear var(--dur-button);
+  }
+
+  .header[data-menu="open"] .nav {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity var(--dur-button) var(--ease-out),
+      transform var(--dur-button) var(--ease-out),
+      visibility 0s;
+  }
+
+  .list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .link {
+    min-height: 3rem;
+    padding: 0 0.9rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+  }
+
+  .link[aria-current] {
+    background: var(--lime);
+  }
+
+  .marker {
+    display: none;
+  }
+
+  .nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .motion {
+    border-top: 1px dashed var(--ink);
+    margin-top: 0.4rem;
+    padding-top: 0.4rem;
+  }
+
+  .motionButton {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0 0.9rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+  }
+
+  .motionValue {
+    display: inline;
+    margin-left: auto;
+  }
+
+  .motionPanel {
+    position: static;
+    width: auto;
+    margin-top: 0;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    display: none;
+  }
+
+  .motion[data-open] .motionPanel {
+    display: grid;
+    padding: 0.25rem 0.5rem 0.5rem;
+  }
+}
+
+.ctaShort {
+  display: none;
+}
+
+@media (max-width: 30rem) {
+  .brand {
+    font-size: 1.25rem;
+  }
+
+  .bar {
+    gap: 0.5rem;
+  }
+
+  .cta,
+  .menuButton {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 25.5rem) {
+  .ctaLong {
+    display: none;
+  }
+
+  .ctaShort {
+    display: inline;
+  }
+
+
+  .cta {
+    padding: 0 0.75rem;
+  }
+
+  .menuButton {
+    padding: 0 0.7rem;
+  }
+}

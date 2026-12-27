@@ -1,0 +1,193 @@
+.footer {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter) 1.75rem;
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.kicker,
+.emailLabel,
+.meta {
+  color: var(--on-dark-muted);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 12vw, 11rem);
+  line-height: 0.86;
+  text-transform: uppercase;
+  color: var(--on-dark);
+}
+
+.offers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink-line);
+}
+
+.offer {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  padding: 1.25rem 1.5rem 1.25rem 0;
+  color: var(--on-dark-muted);
+}
+
+.offer + .offer {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--ink-line);
+}
+
+.offerNum {
+  color: var(--lime);
+}
+
+.offerTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--on-dark);
+}
+
+.emailBlock {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  padding-top: 0.5rem;
+}
+
+.email {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 4.2vw, 3.4rem);
+  line-height: 1.15;
+  color: var(--lime);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  user-select: text;
+  /* The underline draws thicker on hover. */
+  background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 100% / 100% 2px;
+  transition: background-size var(--dur-button) var(--ease-out);
+}
+
+.email:hover {
+  background-size: 100% 5px;
+}
+
+.copyWrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: var(--stroke) solid var(--on-dark-muted);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--on-dark);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-button) var(--ease-out),
+    color var(--dur-button) var(--ease-out),
+    border-color var(--dur-button) var(--ease-out);
+}
+
+.copy:hover {
+  border-color: var(--on-dark);
+}
+
+.copy[data-state="copied"] {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.copyIcon {
+  display: inline-block;
+  animation: enter-fade var(--dur-micro) var(--ease-out);
+}
+
+.copyStatus {
+  font-size: 0.92rem;
+  color: var(--on-dark-muted);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(1rem, 3vw, 2rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink-line);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link,
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-underline-offset: 0.35em;
+}
+
+.top:hover > :global(.arrow) {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 48rem) {
+  .offers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offer,
+  .offer + .offer {
+    padding: 1rem 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--ink-line);
+  }
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}

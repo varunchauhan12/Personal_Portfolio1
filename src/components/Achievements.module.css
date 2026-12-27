@@ -1,0 +1,139 @@
+.section {
+  border-top: var(--stroke) solid var(--ink);
+}
+
+.inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.head {
+  display: grid;
+  gap: 1rem;
+}
+
+.kicker {
+  color: var(--muted);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 11vw, 10rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--ink);
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem 0.6rem minmax(0, 5fr) minmax(0, 6fr);
+  gap: 0.5rem clamp(1rem, 3vw, 2.5rem);
+  align-items: start;
+  padding: clamp(1.4rem, 3vw, 2.1rem) 0;
+}
+
+.rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ink);
+}
+
+.num {
+  padding-top: 0.5rem;
+  color: var(--muted);
+}
+
+/* An understated block of the project's colour; outlined for interests. */
+.accent {
+  align-self: stretch;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 3px;
+  background: var(--tone, transparent);
+  transform-origin: top;
+  transition: transform var(--dur-reveal) var(--ease-out) 200ms;
+}
+
+.accent[data-kind="interest"] {
+  background: repeating-linear-gradient(-45deg, transparent 0 4px, rgba(22, 21, 15, 0.35) 4px 5px);
+}
+
+html[data-motion="ready"] .item:not([data-shown]) .accent {
+  transform: scaleY(0);
+}
+
+.titleBlock {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.result {
+  font-weight: 600;
+}
+
+.body {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 56ch;
+  padding-top: 0.35rem;
+  font-size: 1.05rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.35em;
+}
+
+@media (max-width: 48rem) {
+  .item {
+    grid-template-columns: 0.6rem minmax(0, 1fr);
+  }
+
+  .num {
+    display: none;
+  }
+
+  .accent {
+    grid-row: span 2;
+  }
+
+  .body {
+    grid-column: 2;
+  }
+}

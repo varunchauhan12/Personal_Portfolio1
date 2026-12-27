@@ -1,0 +1,313 @@
+/* Section head */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  grid-template-areas:
+    "kicker kicker"
+    "heading intro";
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.head > h2 {
+  grid-area: heading;
+}
+
+.kicker {
+  grid-area: kicker;
+  color: var(--muted);
+}
+
+.headIntro {
+  grid-area: intro;
+  max-width: 42ch;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 48rem) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "kicker"
+      "heading"
+      "intro";
+    align-items: start;
+  }
+}
+
+/* Project selector */
+.selector {
+  margin-bottom: 1rem;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.selectorLabel {
+  margin-right: 0.35rem;
+  color: var(--muted);
+}
+
+.choice {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.05rem;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-button) var(--ease-out),
+    color var(--dur-button) var(--ease-out);
+}
+
+.choice:hover {
+  background: var(--paper-deep);
+}
+
+/* Selected: solid ink pill with a filled, project-coloured dot, so it reads without colour */
+.choice[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  cursor: default;
+}
+
+.choiceMark {
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  transition:
+    background-color var(--dur-button) var(--ease-out),
+    transform var(--dur-button) var(--ease-spring);
+}
+
+.choice[aria-pressed="true"] .choiceMark {
+  transform: scale(1.15);
+}
+
+.choice[aria-pressed="true"] .choiceMark {
+  border-color: var(--tone);
+  background: var(--tone);
+  box-shadow: 0 0 0 2px var(--ink), 0 0 0 3.5px var(--paper);
+}
+
+.picker {
+  display: none;
+  gap: 0.35rem;
+}
+
+.select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.55rem 2.5rem 0.55rem 0.9rem;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 10px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316150f' stroke-width='2'/%3E%3C/svg%3E")
+      no-repeat right 0.9rem center,
+    var(--paper);
+  color: var(--ink);
+  font: 600 1rem/1.2 var(--font-sans);
+  appearance: none;
+}
+
+@media (max-width: 40rem) {
+  .pills {
+    display: none;
+  }
+
+  .picker {
+    display: grid;
+  }
+}
+
+/* Two-tone case: the left column takes the selected card's colour */
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "overview questions"
+    "extra questions";
+  border: var(--stroke) solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--tone);
+  color: var(--ink);
+  /* @property --tone lets the project colour cross-fade instead of snapping. */
+  transition: --tone var(--dur-content) var(--ease-out);
+}
+
+.case > :nth-child(2) {
+  grid-area: questions;
+}
+
+.overview {
+  grid-area: overview;
+  animation: enter-up var(--dur-content) var(--ease-out) both;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem) 0;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4.6vw, 4rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.problem {
+  font-size: clamp(1.08rem, 1.5vw, 1.22rem);
+  font-weight: 500;
+  line-height: 1.45;
+  max-width: 36ch;
+}
+
+.highlight {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ink);
+  max-width: 44ch;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+  margin-top: 0.25rem;
+}
+
+.caseLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-underline-offset: 0.3em;
+}
+
+.extra {
+  grid-area: extra;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 1.25rem clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem);
+}
+
+/* When there's nothing below the overview, give it its own bottom padding */
+.case:not(:has(.extra)) .overview {
+  padding-bottom: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.15rem;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:hover,
+.workflow[open] .summary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.chevron::before {
+  content: "↓";
+}
+
+.workflow[open] .chevron::before {
+  content: "↑";
+}
+
+.workflowBody {
+  margin-top: 1rem;
+}
+
+@media (max-width: 56rem) {
+  /* Mobile order: overview, questions, then any image or diagram */
+  .case {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "overview"
+      "questions"
+      "extra";
+  }
+
+  .overview {
+    padding-bottom: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+  margin-top: 0.25rem;
+}
+
+.caseLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-underline-offset: 0.3em;
+}
+
+.extra {
+    padding-top: clamp(1.25rem, 3vw, 2.25rem);
+  }
+}
+
+/* Local copy: CSS Modules scope keyframe names, so the global ones can't be referenced. */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}

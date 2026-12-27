@@ -1,0 +1,135 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: 0 clamp(1rem, 3vw, 2rem) clamp(1.75rem, 4vw, 2.75rem) calc(clamp(1.25rem, 3vw, 2.25rem) + 4.5rem + clamp(1rem, 3vw, 2.5rem));
+  color: var(--ink);
+}
+
+/* Each block arrives a beat after the last when the panel opens. */
+.item,
+.recognition,
+.actions,
+.visual {
+  animation: enter-up 420ms var(--ease-out) both;
+  animation-delay: calc(140ms + var(--i, 0) * var(--stagger));
+}
+
+.text {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.item {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--ink);
+}
+
+.label {
+  font-weight: 600;
+}
+
+.lede {
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.4;
+  max-width: 40ch;
+}
+
+.recognition {
+  justify-self: start;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--tone);
+  font-weight: 600;
+}
+
+.evidence {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-underline-offset: 0.3em;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack li {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.68rem;
+}
+
+.actions {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--ink);
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.caseLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.35em;
+}
+
+.visual {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  min-width: 0;
+}
+
+@media (max-width: 60rem) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: calc(clamp(1.25rem, 3vw, 2.25rem) + 2.5rem + clamp(1rem, 3vw, 2.5rem));
+  }
+}
+
+@media (max-width: 30rem) {
+  .panel {
+    padding-left: 1.25rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Local copy: CSS Modules scope keyframe names, so the global ones can't be referenced. */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}

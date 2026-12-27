@@ -1,0 +1,120 @@
+.wrap {
+  display: grid;
+  gap: 1rem;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link,
+.play {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.15rem;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--dur-button) var(--ease-out);
+}
+
+.link::before,
+.play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-button) var(--ease-out);
+}
+
+.link:hover,
+.play:hover {
+  color: var(--paper);
+}
+
+.link:hover::before,
+.play:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.primary::before {
+  background: var(--lime);
+}
+
+.primary:hover {
+  color: var(--ink);
+}
+
+.play {
+  background: transparent;
+  border-style: dashed;
+}
+
+/* A triangle that becomes a square while the video is open. */
+.playIcon {
+  width: 0.6rem;
+  height: 0.7rem;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 0 100%);
+  transition: clip-path var(--dur-button) var(--ease-out);
+}
+
+.playIcon[data-playing] {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Space is reserved by the aspect ratio, so nothing below jumps when it loads. */
+.player {
+  position: relative;
+  width: 100%;
+  max-width: 56rem;
+  aspect-ratio: 16 / 9;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ink);
+  animation: player-in var(--dur-content) var(--ease-out) both;
+}
+
+@keyframes player-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+.player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

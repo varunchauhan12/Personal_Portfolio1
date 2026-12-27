@@ -1,0 +1,70 @@
+.section {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter) clamp(3.5rem, 7vw, 5.5rem);
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  grid-template-areas:
+    "kicker kicker"
+    "heading intro";
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+
+.kicker {
+  grid-area: kicker;
+  color: var(--on-dark-muted);
+}
+
+.heading {
+  grid-area: heading;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 9vw, 8.5rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.intro {
+  grid-area: intro;
+  max-width: 40ch;
+  color: var(--on-dark-muted);
+  font-size: 1.05rem;
+}
+
+.github {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.github a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  text-underline-offset: 0.35em;
+}
+
+@media (max-width: 48rem) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "kicker"
+      "heading"
+      "intro";
+    align-items: start;
+  }
+}

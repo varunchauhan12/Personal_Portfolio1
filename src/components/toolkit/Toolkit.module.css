@@ -1,0 +1,209 @@
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1rem clamp(1.5rem, 5vw, 4.5rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+}
+
+/* The dividing line draws across as the row enters. */
+.rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ink);
+}
+
+.side {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.num {
+  color: var(--muted);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.body {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.blurb {
+  max-width: 54ch;
+  font-size: 1.05rem;
+}
+
+.count {
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.95rem;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-button) var(--ease-out),
+    color var(--dur-button) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+.chip:hover {
+  background: var(--paper-deep);
+  transform: translate3d(0, -1px, 0);
+}
+
+.chip[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.chipCount {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 0.7rem;
+}
+
+/* Detail: real content height through a 0fr → 1fr grid row. */
+.detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-accordion) var(--ease-in-out);
+}
+
+.detail[data-open] {
+  grid-template-rows: 1fr;
+}
+
+.detailClip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.detailBody {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  animation: enter-up var(--dur-content) var(--ease-out) both;
+}
+
+.detail:not([data-open]) .detailBody {
+  opacity: 0;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+
+.detailLabel {
+  color: var(--muted);
+}
+
+.uses {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px dashed var(--ink);
+}
+
+.use {
+  display: grid;
+  grid-template-columns: auto minmax(7rem, 11rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--ink);
+}
+
+.swatch {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 3px;
+  background: var(--tone);
+}
+
+.useName {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.useLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.useLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.5rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 48rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .use {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .useLinks {
+    grid-column: 2;
+  }
+}
+
+/* Local copy: CSS Modules scope keyframe names, so the global ones can't be referenced. */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}

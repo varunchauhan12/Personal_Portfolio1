@@ -1,0 +1,416 @@
+:root {
+  --paper: #f4efe4;
+  --paper-deep: #ebe4d3;
+  --ink: #16150f;
+  --ink-soft: #2b2a22;
+  --ink-line: rgba(244, 239, 228, 0.22);
+  --muted: #57534a; /* 7.0:1 on paper */
+  --lime: #d4f04a;
+  --on-dark: #f4efe4;
+  --on-dark-muted: #c2bdae; /* 10:1 on ink */
+  --mint: #c4ebd3;
+  --sunflower: #f5d34e;
+  --sky: #b9dcf4;
+  --coral: #ffbfa3;
+  --lilac: #ddd0f7;
+
+  --font-display: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+  --font-hand: var(--font-caveat), "Bradley Hand", cursive;
+
+  --gutter: clamp(1rem, 4.5vw, 4.5rem);
+  --max: 92rem;
+  --stroke: 1.5px;
+  /* Layout height of the sticky header; it never changes, so nothing below shifts. */
+  --header-h: 4.25rem;
+
+  /*
+   * Motion tokens. One easing language everywhere:
+   * --ease-out for things arriving, --ease-in-out for things changing state.
+   */
+  --dur-micro: 160ms; /* hover tints, icon nudges */
+  --dur-button: 240ms; /* button fills, arrows, nav marker */
+  --dur-content: 400ms; /* answer swaps, colour changes */
+  --dur-accordion: 520ms; /* disclosures */
+  --dur-reveal: 760ms; /* section entrances */
+  --stagger: 90ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Critically damped spring (no overshoot); falls back to --ease-out. */
+  --ease-spring: var(--ease-out);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(
+      0, 0.163 4%, 0.464 10%, 0.705 17%, 0.857 24%, 0.938 31%, 0.977 38%, 0.993 46%, 1
+    );
+  }
+}
+
+/* Lets project colours cross-fade when the selected project changes. */
+@property --tone {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d4f04a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anchor jumps land below the sticky header. */
+  scroll-padding-top: calc(var(--header-h) + 0.75rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* Project colours: set --tone, then components use var(--tone) */
+.tone-lime { --tone: var(--lime); }
+.tone-mint { --tone: var(--mint); }
+.tone-sunflower { --tone: var(--sunflower); }
+.tone-sky { --tone: var(--sky); }
+.tone-coral { --tone: var(--coral); }
+.tone-lilac { --tone: var(--lilac); }
+
+/* Graph paper, used only behind the hero and About */
+.graph-paper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M28 0H0v28' fill='none' stroke='%2316150f' stroke-opacity='.035'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--lime);
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.top-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 60;
+  background: var(--lime);
+  color: var(--ink);
+  border: var(--stroke) solid var(--ink);
+  padding: 0.6rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Buttons: an ink fill sweeps in from the left, the arrow nudges ---------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.4rem;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--dur-button) var(--ease-out);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-button) var(--ease-out);
+}
+
+.btn-primary {
+  background: var(--lime);
+}
+
+.btn:hover {
+  color: var(--paper);
+}
+
+.btn-primary:hover {
+  color: var(--lime);
+}
+
+.btn:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Directional arrows used inside links and buttons */
+.arrow {
+  display: inline-block;
+  transition: transform var(--dur-button) var(--ease-out);
+}
+
+:is(a, button):hover > .arrow-down,
+:is(a, button):focus-visible > .arrow-down {
+  transform: translateY(3px);
+}
+
+:is(a, button):hover > .arrow-right,
+:is(a, button):focus-visible > .arrow-right {
+  transform: translateX(4px);
+}
+
+:is(a, button):hover > .arrow-diag,
+:is(a, button):focus-visible > .arrow-diag {
+  transform: translate(3px, 3px);
+}
+
+:is(a, button):hover > .arrow-out,
+:is(a, button):focus-visible > .arrow-out {
+  transform: translate(2px, -2px);
+}
+
+:is(a, button):hover > .arrow-left,
+:is(a, button):focus-visible > .arrow-left {
+  transform: translateX(-4px);
+}
+
+/* Text links whose underline draws in */
+.ink-link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1.5px;
+  transition: background-size var(--dur-button) var(--ease-out);
+}
+
+.ink-link:hover {
+  background-size: 0% 1.5px;
+  background-position: 100% 100%;
+}
+
+/* ---------- Scroll reveals ----------
+ * Content is visible by default. Only after the motion controller has marked
+ * what's already on screen does it hide the rest, so a JavaScript failure
+ * never leaves content invisible.
+ */
+html[data-motion="ready"] [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+[data-reveal] {
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+/* Mask reveal: the inner line rises from behind its own edge. */
+[data-reveal="mask"] {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.08em;
+}
+
+[data-reveal="mask"] > * {
+  display: block;
+  transition: transform var(--dur-reveal) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+html[data-motion="ready"] [data-reveal="mask"]:not([data-shown]) {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-motion="ready"] [data-reveal="mask"]:not([data-shown]) > * {
+  transform: translate3d(0, 125%, 0);
+}
+
+/* Dividers draw from left to right. */
+html[data-motion="ready"] [data-reveal="line"]:not([data-shown]) {
+  opacity: 1;
+  transform: scaleX(0);
+}
+
+[data-reveal="line"] {
+  transform-origin: left;
+}
+
+/* Lime marker behind a phrase: the fill draws in; the text never moves. */
+.marker {
+  position: relative;
+  z-index: 0;
+  background: none;
+  color: inherit;
+  padding: 0 0.12em;
+  margin: 0 -0.04em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.marker::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.08em 0 0.02em;
+  background: var(--lime);
+  transform-origin: left;
+  transition: transform calc(var(--dur-reveal) + 120ms) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger) + 180ms);
+}
+
+html[data-motion="ready"] [data-reveal="marker"]:not([data-shown]) {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-motion="ready"] [data-reveal="marker"]:not([data-shown])::before {
+  transform: scaleX(0);
+}
+
+/* Shared enter animation for content that swaps in place (answers, overviews). */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Reduced motion: everything arrives instantly, nothing waits ----------
+ * html[data-reduce-motion] is the single switch, set before first paint from
+ * the visitor's choice (System default, Full motion or Reduced motion). The
+ * media query only applies if that script couldn't run.
+ */
+html[data-reduce-motion="true"] {
+  scroll-behavior: auto;
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-reduce-motion]) {
+    scroll-behavior: auto;
+  }
+
+  html:not([data-reduce-motion]) *,
+  html:not([data-reduce-motion]) *::before,
+  html:not([data-reduce-motion]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn,
+  button {
+    border: 1px solid ButtonText;
+  }
+
+  .marker::before {
+    background: Highlight;
+  }
+}

@@ -1,0 +1,13 @@
+.section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter) clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 9vw, 8.5rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+}

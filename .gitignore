@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets and local environment (none exist today; keep it that way)
+.env*
+*.pem
+
+# Design references: screenshots of another person's site, not to be published
+inspiration/
+
+# OS / editor noise
+.DS_Store
+.idea
+.vscode
